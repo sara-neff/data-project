@@ -32,6 +32,9 @@ def solve_sudoku(board):
         # if we passed all checks, it's valid
         return True
 
+    # the key idea is that each recursive call is responsible for one placement
+    # and if something fails later, the program returns to the correct earlier level
+    # and changes the number there
     def backtrack():
         for row in range(9):
             for col in range(9):

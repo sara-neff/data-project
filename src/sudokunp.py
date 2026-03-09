@@ -4,14 +4,20 @@ def solve_sudoku(board):
 
     def is_valid(row, col, num):
         # check row
+        # : means "all columns in this row"
+        # num in board[row, :] checks if num is in that row
         if num in board[row, :]:
             return False
 
         # check column
+        # : means "all rows in this column"
+        # num in board[:, col] checks if num is in that column
         if num in board[:, col]:
             return False
 
         # check 3x3 box
+        # row // 3 gives the index of the box row (0, 1, or 2)
+        # because it counts how many times 3 fits fully into the row index
         start_row = (row // 3) * 3
         start_col = (col // 3) * 3
 
@@ -20,7 +26,8 @@ def solve_sudoku(board):
 
         return True
 
-
+    # both lists and arrays support indexing with [row][col]
+    # but arrays also support [row, col] which is more concise
     def backtrack():
         for row in range(9):
             for col in range(9):
